@@ -1,13 +1,32 @@
 {{ block content }}
-    <h4>Part 2</h4>
+    <h4> Period {{ player.round_number }} of {{ C.NUM_ROUNDS }}</h4>
     <br>
     <p style="text-align: justify">
-        In this task,Encouragement.html you are asked to answer seven questions. For each question answered correctly, you receive XX euros.
+        Please indicate on the manikin-like scales below how you think the majority of participants in this market
+        currently feel.
     </p>
+
+    <div class="manikin-wrapper">
+        <img src="{{ static 'manikin_scale.png' }}" style="width: 100%; display: block;">
+        <div class="manikin-radios">
+            {{ for i in scale }}
+                <label><input type="radio" name="market_emotion" value="{{ i }}" required></label>
+            {{ endfor }}
+        </div>
+    </div>
     <br>
     {{ next_button }}
 
 <style>
+    .manikin-wrapper { max-width: 900px; margin: 20px auto; }
+    .manikin-radios {
+        display: grid;
+        grid-template-columns: repeat(9, 1fr);
+        text-align: center;
+        margin-top: 8px;
+        padding: 0 2.75%;
+    }
+    .manikin-radios input[type="radio"] { width: 18px; height: 18px; }
     .powered-by-otree {
         display: none !important;
     }

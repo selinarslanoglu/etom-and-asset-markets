@@ -5,13 +5,15 @@
         Now, the second round of the asset market will begin.
     </p>
     <p style="text-align: justify">
-        This round is very similar to the first one. As mentioned earlier, it has the same number of periods, the dividends
-        follow the same structure, the interest rate is the same and the trading periods have the same length. You are
-        also trading with the same participants as before.
+        This round is very similar to the first one. As mentioned earlier, it has the same number of trading periods, and
+        each period has the same length. At the end of each period, you receive a dividend payment for each asset you own,
+        and the same interest rate is paid on the points you hold. You are also trading with the same participants as before.
     </p>
     <p style="text-align: justify">
-        At the beginning of this round, you again receive an endowment of 5 shares and 1000 points, and your account
-        starts at 0. The dividends and the buyout price are drawn again, independently of the first round.
+        At the beginning of this round, you again receive an endowment of {{ assets_per_trader }} shares and {{ initial_cash }}
+        points, and your account starts at 0. In each period, the dividend per share is either {{ dividend_high }} points
+        (with a 50% probability) or {{ dividend_low }} points (with a 50% probability). The dividends and the buyout price
+        are drawn independently of those in the first round.
     </p>
     <br>
     {{ next_button }}

@@ -1,39 +1,80 @@
 {{ block content }}
-    <h4> Part 1 - Task 1</h4>
+    <h4> Part 1 - Task 4</h4>
     <br>
     <p style="text-align: justify">
         In this task, you are asked to make an investment decision.
     </p>
     <p style="text-align: justify">
-        You are endowed with XXX points or XXX cents and asked to choose how much of this amount (between 0 and XXX
-        points/cents, inclusive) you wish to invest in a risky option. Any amount you do not invest is yours to keep.
+        You are endowed with 100 points and asked to choose how much of this amount (between 0 and 100 points, inclusive)
+        you wish to invest in a risky option. Any amount you do not invest is yours to keep.
     </p>
     <p style="text-align: justify">
-        There is a 1/3 (33%) chance that the investment in the risky asset will be successful and a 2/3 (67%) chance
-        that it will be unsuccessful. If the investment is successful, you will receive 2.5 times the amount you chose
-        to invest. If it is unsuccessful, you will lose the amount invested.
+        There is a 1/3 (33%) chance that the investment in the risky asset will be successful and a 2/3 (67%) chance that
+        it will be unsuccessful. If the investment is successful, you will receive 2.5 times the amount you chose to invest
+        (including the amount invested). If it is unsuccessful, you will lose the amount invested.
+    </p>
+    <p>
+        Please use the slider below to choose how much to invest in the risky asset. The slider handle will appear when
+        you click on the slider.
     </p>
     <br>
     <div style="max-width: 600px; margin: 30px auto; text-align: center">
-        <input type="range" name="invest" id="id_invest" class="form-range"
+        <input type="range" id="id_invest" class="form-range not-selected"
                min="0" max="{{ C.ENDOWMENT }}" step="1" value="0">
+
         <div class="d-flex justify-content-between">
             <span>0</span><span>{{ C.ENDOWMENT }}</span>
         </div>
-        <p style="margin-top: 15px">
-            Amount invested: <b><span id="invest_value">0</span></b><br>
-            Amount kept: <b><span id="kept_value">{{ C.ENDOWMENT }}</span></b>
-        </p>
-    </div>
 
-    {{ next_button }}
+        <div id="allocation_values" class="row" style="margin-top: 15px">
+            <div class="col text-center">
+                Amount invested: <b><span id="invest_value"></span></b>
+            </div>
+            <div class="col text-center">
+                Amount kept: <b><span id="kept_value"></span></b>
+            </div>
+        </div>
+    </div>
     <br>
     {{ next_button }}
 
 <style>
+    input[type="range"].not-selected::-webkit-slider-thumb {
+        visibility: hidden;
+    }
+
+    input[type="range"].not-selected::-moz-range-thumb {
+        visibility: hidden;
+    }
     .powered-by-otree {
         display: none !important;
     }
 </style>
+
+<script>
+    const slider = document.getElementById('id_invest');
+    const nextButton = document.querySelector('.otree-btn-next');
+
+    function updateValues() {
+        document.getElementById('invest_value').textContent = slider.value;
+        document.getElementById('kept_value').textContent = {{ C.ENDOWMENT }} - slider.value;
+    }
+
+    function activate() {
+        slider.name = 'invest';                    // the value is only submitted from now on
+        slider.classList.remove('not-selected');
+        document.getElementById('allocation_values').style.visibility = 'visible';
+        if (nextButton) nextButton.disabled = false;
+        updateValues();
+    }
+
+    slider.addEventListener('pointerdown', activate);   // covers clicking at 0, where the value doesn't change
+    slider.addEventListener('keydown', activate);       // keyboard users
+    slider.addEventListener('input', function () { activate(); });
+    const banner = document.querySelector('.otree-form-errors');
+    if (banner) {
+        banner.firstChild.nodeValue = "Please use the slider to choose an amount to proceed.";
+    }
+</script>
 
 {{ endblock }}

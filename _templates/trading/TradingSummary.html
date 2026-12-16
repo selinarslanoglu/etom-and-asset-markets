@@ -1,5 +1,7 @@
 {{ block title }}
+    <div style="height: 30px"></div>
     Summary after period {{ player.round_number }} of {{ max_rounds }}
+    <div style="height: 30px"></div>
 {{ endblock }}
 
 {{ block styles }}
@@ -12,12 +14,13 @@
             <thead>
                 <tr>
                     <th>Period</th>
-                    <th>Stocks</th>
-                    <th>Cash</th>
+                    <th>Shares</th>
+                    <th>Points</th>
                     <th>Last price</th>
                     <th>Dividend</th>
-                    <th>Sum of dividends</th>
-                    <th>Total cash</th>
+                    <th>Dividend payment</th>
+                    <th>Interest payment</th>
+                    <th>Total in account</th>
                 </tr>
             </thead>
             <tbody>
@@ -29,23 +32,34 @@
                         <td>{{ if h.closing_price == None }}-{{ else }}{{ h.closing_price }}{{ endif }}</td>
                         <td>{{ h.dividend }}</td>
                         <td>{{ h.dividend_sum }}</td>
-                        <td>{{ h.total }}</td>
+                        <td>{{ h.interest }}</td>
+                        <td>{{ h.next_account }}</td>
                     </tr>
                 {{ endfor }}
             </tbody>
         </table>
+        {{ if is_last }}
+            <div class="alert alert-info" style="width: fit-content; margin: 0 auto; text-align: center;">
+                The shares you still own were bought out at <b>{{ buyout_price }}</b> points per share.
+                You owned <b>{{ shares_left }}</b> shares, so you received <b>{{ buyout_payment }}</b> points. This brings
+                the total in your account to <b>{{ next_account }}</b> points.
+            </div>
+        {{ endif }}
     </div>
 
     <div class="mb-3">
+        <div style="height: 30px"></div>
         <figure class="highcharts-figure">
             <div id="container"></div>
         </figure>
     </div>
 
-    {{ if view.is_debug }}
-        <em>The next button is only shown in debug mode.</em>
-        {{ next_button }}
-    {{ endif }}
+<style>
+        .powered-by-otree {
+        display: none !important;
+    }
+</style>
+
 {{ endblock }}
 
 {{ block scripts }}

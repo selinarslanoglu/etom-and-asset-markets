@@ -17,6 +17,9 @@ db.sqlite3
 .env
 .env.*
 
+# ZIP files
+*.zip
+
 # OS files
 .DS_Store
 Thumbs.db

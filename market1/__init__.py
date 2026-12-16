@@ -4,11 +4,11 @@ import random
 import time
 
 doc = """
-market1_copy
+market1
 """
 
 class C(BaseConstants):
-    NAME_IN_URL = 'market1_copy'
+    NAME_IN_URL = 'market1'
     PLAYERS_PER_GROUP = None
     NUM_ROUNDS = 10
     REPETITION = 1
@@ -121,6 +121,7 @@ def market_create_session(subsession):
         subsession.set_group_matrix(group_matrix)
         subsession.session.vars["dividend_sequences"] = dict()
         subsession.session.vars["buyout_prices"] = dict()
+        subsession.session.vars["pay_repetition"] = random.choice([1, 2])
     else:
         subsession.group_like_round(1)
 
@@ -388,14 +389,19 @@ def market_custom_export(players):
     for o in [order for order in Order.filter() if order.repetition == C.REPETITION]:
         yield o.uuid, o.group.session.code, o.repetition, o.group.id_in_subsession, o.round, o.player.id_in_group, o.kind, o.side, o.quantity, o.price, o.filled, o.is_replacement, o.replaced_by, o.deleted, o.created
 
+
+def active(player: Player):
+    return not player.participant.vars.get('force_end', False)
+
+
 def trading_displayed(player):
     return (
         player.round_number <= player.subsession.num_rounds
-        and not player.participant.vars.get('force_end', False)
+        and active(player)
     )
 
-# PAGES
 
+# PAGES
 class BaseTradingWaitPage(WaitPage):
     wait_for_all_groups = True
 
@@ -496,17 +502,17 @@ class BaseTradingResultsWaitPage(WaitPage):
         sc = group.session.config
         for player in group.get_players():
             player.dividend_payment = player.assets * group.dividend
-            player.interest_payment = player.cash * sc["interest_rate"]
+            player.interest_payment = round(player.cash * sc["interest_rate"], 2)
             player.next_cash = player.cash  # trading cash only changes through trades
             player.next_account = player.account + player.dividend_payment + player.interest_payment
 
             if player.round_number == player.subsession.num_rounds:
                 player.buyout_payment = player.assets * group.buyout_price
-                player.next_account += player.buyout_payment
+                player.next_account = round(player.next_account + player.buyout_payment, 2)
 
                 if player.session.vars.get("pay_repetition", None) == C.REPETITION:
                     player.payoff = round(player.next_cash + player.next_account)
-                    player.participant.vars['part2_points'] = player.payoff
+                    player.participant.vars['market1_points'] = player.payoff
 
 
 class BaseTradingSummaryPage(Page):
@@ -537,9 +543,15 @@ class BaseTradingSummaryPage(Page):
                     "interest": p.interest_payment,
                     "next_account": p.next_account,
                 })
+        is_last = player.round_number == player.subsession.num_rounds
         return {
             "history": history,
             "max_rounds": player.subsession.num_rounds,
+            "is_last": is_last,
+            "buyout_price": player.group.buyout_price if is_last else None,
+            "buyout_payment": player.buyout_payment if is_last else None,
+            "shares_left": player.assets if is_last else None,
+            "next_account": p.next_account,
         }
 
     def js_vars(player):
@@ -550,6 +562,36 @@ class BaseTradingSummaryPage(Page):
         return {
             "average_prices": average_prices
         }
+
+
+class Welcome(Page):
+    @staticmethod
+    def is_displayed(player):
+        return player.round_number == 1 and active(player)
+
+
+class Instructions(Page):
+    @staticmethod
+    def vars_for_template(player: Player):
+        sc = player.session.config
+        return dict(
+            dividend_high=sc['dividend_high'],
+            dividend_low=sc['dividend_low'],
+            interest_rate=sc['interest_rate'] * 100,
+            assets_per_trader=sc['assets_per_trader'],
+            initial_cash=round(
+                sc['ca_ratio']
+                * ((sc['dividend_high'] + sc['dividend_low']) / 2)
+                / sc['interest_rate']
+                * sc['assets_per_trader']
+            ),
+            buyout_min=sc['buyout_min'],
+            buyout_max=sc['buyout_max'],
+        )
+
+    @staticmethod
+    def is_displayed(player):
+        return player.round_number == 1 and active(player)
 
 
 class TradingWaitPage(BaseTradingWaitPage):
@@ -568,4 +610,4 @@ class TradingSummary(BaseTradingSummaryPage):
     pass
 
 
-page_sequence = [TradingWaitPage, Trading, TradingResultsWaitPage, TradingSummary]
+page_sequence = [Welcome, Instructions, TradingWaitPage, Trading, TradingResultsWaitPage, TradingSummary]

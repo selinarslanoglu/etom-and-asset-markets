@@ -27,19 +27,23 @@ class Player(BasePlayer):
         label="",
         choices=[
             [True, "I have read the above information and agree to participate in this research."],
-            [False, "I do not want to participate in this research."]
-        ]
+            [False, "I do not want to participate in this research."],
+        ],
     )
     redo = models.BooleanField(
-        initial= False
+        initial=False,
     )
     force_end = models.BooleanField(
-        initial= False
+        initial=False,
     )
+
+
+def active(player: Player):
+    return not player.participant.vars.get('force_end', False)
 
 
 # PAGES
-class Welcome(Page):
+class TerminalNumber(Page):
     form_model = 'player'
     form_fields = ['terminal']
 
@@ -51,6 +55,12 @@ class Welcome(Page):
 class Consent(Page):
     form_model = 'player'
     form_fields = ['consent', 'redo', 'force_end']
+
+    @staticmethod
+    def vars_for_template(player):
+        return dict(
+            participation_fee=int(player.session.config['participation_fee'])
+        )
 
     @staticmethod
     def before_next_page(player, timeout_happened):
@@ -65,7 +75,7 @@ class NoConsent(Page):
     def is_displayed(player):
         return (
             player.redo
-            and not player.force_end
+            and active(player)
         )
 
 
@@ -74,8 +84,13 @@ class Consent2(Page):
     form_fields = ['consent', 'force_end']
 
     @staticmethod
-    def before_next_page(player, timeout_happened):
+    def vars_for_template(player):
+        return dict(
+            participation_fee=int(player.session.config['participation_fee'])
+        )
 
+    @staticmethod
+    def before_next_page(player, timeout_happened):
         if player.force_end:
             player.participant.vars['force_end'] = True
 
@@ -83,7 +98,7 @@ class Consent2(Page):
     def is_displayed(player):
         return (
             player.redo
-            and not player.force_end
+            and active(player)
         )
 
 
@@ -95,12 +110,13 @@ class NoConsent2(Page):
             and not player.force_end
         )
 
+
 class ConsentWaitPage(WaitPage):
     wait_for_all_groups = True
 
     @staticmethod
     def is_displayed(player):
-        return not player.participant.vars.get('force_end', False)
+        return active(player)
 
 
-page_sequence = [Welcome, Consent, NoConsent, Consent2, ConsentWaitPage]
+page_sequence = [TerminalNumber, Consent, NoConsent, Consent2, ConsentWaitPage]

@@ -4,24 +4,22 @@
     <h4>Part 2</h4>
     <br>
     <p style="text-align: justify">
-        This part of the experiment consists of a simulated stock market with 10 periods. Within these periods you can
-        buy or sell shares of a single firm.
-    </p>
-    <p style="text-align: justify">
-        At the end of each period for every share that you own you receive either a dividend of 10 points (with 50%
-        probability) or 0 points (with 50% probability).
-    </p>
-    <p style="text-align: justify">
         During each trading period you can either offer to sell or buy shares or accept existing buying or selling offers
         by other participants.
+    </p>
+    <p style="text-align: justify">
+        At the end of each period, for every share you own, you will receive either a dividend of {{ dividend_high }}
+        points (with a 50% probability) or {{ dividend_low }} points (with a 50% probability). In addition, for the points
+        you hold, you will receive an interest payment of {{ interest_rate }}% at the end of each period. For example, if
+        you hold 1000 points at the end of a period, you will receive 20 points in interest.
     </p>
     <br>
     <h5>Trading Period</h5>
     <p style="text-align: justify">
-        At the beginning of the first trading period, each participant will receive an endowment of 5 shares and 1000
-        points. Each period lasts exactly 120 seconds (= 2 minutes). After the time is up, all screens automatically
-        disappear, and you cannot make any trades or offers until the next trading period starts. During a trading period,
-        neither your amount of shares nor your amount of points can fall below zero.
+        At the beginning of the first trading period, each participant will receive an endowment of {{ assets_per_trader }}
+        shares and {{ initial_cash }} points. Each period lasts exactly 120 seconds (= 2 minutes). After the time is up,
+        all screens automatically disappear, and you cannot make any trades or offers until the next trading period starts.
+        During a trading period, neither your amount of shares nor your amount of points can fall below zero.
     </p>
     <p style="text-align: justify">
         Shares and points carry over from period to period. That is, you start the next trading period with the amount
@@ -38,20 +36,22 @@
     <p style="text-align: justify">
         Here is an example of the trading screen:
     </p>
+    <img src="{{ static 'trading_period.png' }}" style="width: 90%; display: block; margin: 0 auto;">
+    <br>
     <p style="text-align: justify">
         At the top, you see the current period and how much time you have left in the current period. Below it, to the
         left, your portfolio shows the number of shares you currently own and how large your current wealth is, expressed
-        in points. Account shows how much you have received so far in dividend and interest payments. Additionally, the
-        amounts of available shares and points are displayed.
+        in points. Account shows how much you have received so far in dividend and interest payments. This money is kept
+        separate and cannot be used for trading. Additionally, the amounts of available shares and points are displayed.
     </p>
     <p style="text-align: justify">
         Available shares are those shares that are not currently tied up in sell offers. If you offer to sell shares, you
-        still own them, but they will be subtracted from your account as soon as someone else accepts your offer. Hence,
+        still own them, but they will be subtracted from your portfolio as soon as someone else accepts your offer. Hence,
         you can only make sell offers that do not exceed your current amount of available shares.
     </p>
     <p style="text-align: justify">
         Available points are those points that are not currently tied up in buy offers. If you make an offer to buy shares,
-        you still own the points, but they will be subtracted from your account as soon as someone else accepts your offer.
+        you still own the points, but they will be subtracted from your portfolio as soon as someone else accepts your offer.
         Hence, you can only make buy offers that do not exceed your current amount of available points.
     </p>
     <p style="text-align: justify">
@@ -124,7 +124,9 @@
         per share. Then you enter 20 into the field “Quantity” and 45 into the field “Price”.
     </p>
     <p style="text-align: justify">
-        You may cancel offers you created by clicking the next to them.
+        You may cancel offers you created by clicking the
+        <img src="{{ static 'bin.png' }}" style="height: 1.2em; vertical-align: text-bottom;">
+        next to them.
     </p>
     <br>
     <p>
@@ -135,37 +137,49 @@
 <div class="tab">
     <h4>Part 2</h4>
     <br>
-    <h5>Dividends and Interest Payment</h5>
+    <h5>Dividends and Interest Payments</h5>
     <p style="text-align: justify">
         After the end of a trading period, the following screen displays a summary of the previous period showing you how
         many shares and points you own, whether a dividend has been paid and if so, how large your overall dividend
-        payments were.
+        payments were, and how much interest payment you have received.
     </p>
-    <p>
-        In each period, the dividend per share is either 10 points (with a 50% probability) or 0 points (with a 50%
-        probability and is the same for all shares. After the end of period 10, [explain random buyout]. All participants
+    <p style="text-align: justify">
+        In each period, the dividend per share is either {{ dividend_high }} points (with a 50% probability) or
+        {{ dividend_low }} points (with a 50% probability). The dividend is the same for all shares. All participants
         learn the realization of the dividend simultaneously on a separate screen at the end of the corresponding period.
     </p>
+    <br>
+    <h5>Buyout and Repetitions</h5>
+    <p style="text-align: justify">
+        At the end of period 10, all shares you still own will be bought out by the experimenter at a buyout price
+        per share. The buyout price is drawn randomly, and each price between {{ buyout_min }} and {{ buyout_max }} points
+        is equally likely. The buyout price is the same for all participants in your market. The money you receive for
+        your shares is paid into your account.
+    </p>
+    <p style="text-align: justify">
+        After that, the stock market will be reset, and a second round will be played. The second round is very
+        similar to the first one. It has the same number of periods, the dividends follow the same structure, the
+        interest rate is the same and the trading periods have the same length. You are also trading with the same
+        participants as before. You will receive information about the additional features of the second round after
+        completing the first round.
+    </p>
+    <br>
     <p>
         <button type="button" class="btn btn-primary btn-tab" data-offset="-1">Previous</button>
         <button type="button" class="btn btn-primary btn-tab" data-offset="1">Next</button>
-    </p>
 </div>
 <div class="tab">
     <h5>Practice Questions</h5>
     <br>
     <p>
         <button type="button" class="btn btn-primary btn-tab" data-offset="-1">Previous</button>
-        <button type="button" class="btn btn-primary btn-tab" data-offset="1">Next</button>
+        <button type="submit" class="btn btn-primary">Next</button>
     </p>
 </div>
 
 <style>
     .tab {
         display: none;
-    }
-    .otree-btn-next {
-        display: none !important;
     }
     .powered-by-otree {
         display: none !important;

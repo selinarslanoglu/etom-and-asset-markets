@@ -4,11 +4,11 @@ import random
 import time
 
 doc = """
-market1
+market1_decreasing_fv
 """
 
 class C(BaseConstants):
-    NAME_IN_URL = 'market1'
+    NAME_IN_URL = 'market1_decreasing_fv'
     PLAYERS_PER_GROUP = None
     NUM_ROUNDS = 10
     REPETITION = 1

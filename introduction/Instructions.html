@@ -1,51 +1,29 @@
 {{ block content }}
 
-    <h5>Welcome!</h5>
+    <h4>Overview</h4>
     <br>
     <p style="text-align: justify">
-        Welcome to this experiment on decision-making. Please read the following instructions carefully. Throughout the
-        experiment, do not communicate with other participants. If you have any questions at any time, please raise your
-        hand, and an experimenter will come and assist you privately.
+        This experiment consists of four parts:
+    </p>
+    <ul>
+        <li>Part 1: Individual tasks</li>
+        <li>Part 2: Asset markets</li>
+        <li>Part 3: Short survey</li>
+    </ul>
+    <p style="text-align: justify">
+        In Part 1 and Part 3, you will not interact with anyone. In Part 2, however, you will interact with other
+        participants in the lab. For each part, you will receive detailed instructions as you reach that part.
     </p>
     <p style="text-align: justify">
-        You will receive a show-up fee of X euros for your participation in this experiment. In addition, you will earn
-        more money during the experiment. On the next pages, we describe exactly how your additional earnings will be
-        computed. Your total earnings will be paid to you [explain how].
-    </p>
-    <p style="text-align: justify">
-        Now, please click the "Next" button to proceed to the next page.
+        Please click "Next" to proceed to Part 1.
     </p>
     <br>
     {{ next_button }}
-
-    <input type="hidden" name="force_end" id="force_end" value="False">
-
-    <button type="button" id="experimenter_button"
-        class="otree-btn-next btn btn-secondary"
-        style="display:none; margin-top:10px;"
-        onclick="forceEndExperiment()">
-        Advance to final page
-    </button>
 
 <style>
     .powered-by-otree {
         display: none !important;
     }
 </style>
-
-<script>
-    document.addEventListener('keydown', function(event) {
-        if (event.ctrlKey && event.shiftKey &&
-            event.key.toLowerCase() === 'e') {
-            event.preventDefault();
-            document.getElementById('experimenter_button').style.display = 'block';
-        }
-    });
-
-    function forceEndExperiment() {
-        document.getElementById('force_end').value = '1';
-        document.querySelector('button.otree-btn-next').click();
-    }
-</script>
 
 {{ endblock }}

@@ -39,18 +39,6 @@ let market_start = js_vars.market_start;
 
 let my_player_id = js_vars.player_id;
 
-const DE_MAP = {
-    "You must enter a quantity.": "Sie müssen eine Menge eingeben.",
-    "The quantity must be positive.": "Die Menge muss positiv sein.",
-    "You must enter a price.": "Sie müssen einen Preis eingeben.",
-    "The price must be positive.": "Der Preis muss positiv sein.",
-    "You do not have enough points available.": "Sie haben nicht genügend verfügbare Punkte.",
-    "You do not have enough shares available.": "Sie haben nicht genügend verfügbare Aktien.",
-    "The price cannot be higher than the currently best sell offer.": "Der Preis darf nicht höher sein als das aktuell beste Verkaufsangebot.",
-    "The price cannot be lower than the currently best buy offer.": "Der Preis darf nicht niedriger sein als das aktuell beste Kaufangebot.",
-    "You cannot sell to yourself.": "Sie können nicht an sich selbst verkaufen.",
-    "You cannot buy from yourself.": "Sie können nicht von sich selbst kaufen."
-}
 
 function is_empty(obj) {
     return Object.keys(obj).length === 0;
@@ -116,6 +104,7 @@ function handle_order(payload) {
 }
 
 function update_if_affected(data) {
+    if (!data) return;
     if (data.hasOwnProperty(my_player_id)) {
         cash = data[my_player_id].cash;
         assets = data[my_player_id].assets;
@@ -242,12 +231,7 @@ function show_message(msg) {
 }
 
 function _(msg) {
-    if (language_code === "en") {
         return msg;
-    }
-    if (language_code === "de") {
-        return DE_MAP[msg];
-    }
 }
 
 function place_order(type, quantity, price) {
@@ -320,6 +304,11 @@ function place_order(type, quantity, price) {
     }
     
     if (type === "place_market_ask") {
+        if (bid_orders.length === 0) {
+            console.log("no buy offers")
+            show_message("There are no buy offers.");
+            return;
+        }
         if (bid_orders[0].player_id === my_player_id) {
             console.log("cannot sell to self")
             show_message(_("You cannot sell to yourself."))
@@ -334,6 +323,11 @@ function place_order(type, quantity, price) {
     }
     
     if (type === "place_market_bid") {
+        if (ask_orders.length === 0) {
+            console.log("no sell offers")
+            show_message("There are no sell offers.");
+            return;
+        }
         if (ask_orders[0].player_id === my_player_id) {
             console.log("cannot buy from self")
             show_message(_("You cannot buy from yourself."))

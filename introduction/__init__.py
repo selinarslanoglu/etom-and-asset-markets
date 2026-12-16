@@ -21,14 +21,24 @@ class Group(BaseGroup):
 
 class Player(BasePlayer):
     force_end = models.BooleanField(
-        initial= False
+        initial=False,
     )
 
 
+def active(player: Player):
+    return not player.participant.vars.get('force_end', False)
+
+
 # PAGES
-class Instructions(Page):
+class Welcome(Page):
     form_model = 'player'
     form_fields = ['force_end']
+
+    @staticmethod
+    def vars_for_template(player):
+        return dict(
+            participation_fee=int(player.session.config['participation_fee'])
+        )
 
     @staticmethod
     def before_next_page(player, timeout_happened):
@@ -37,7 +47,13 @@ class Instructions(Page):
 
     @staticmethod
     def is_displayed(player):
-        return not player.participant.vars.get('force_end', False)
+        return active(player)
+
+
+class Instructions(Page):
+    @staticmethod
+    def is_displayed(player):
+        return active(player)
 
 
 class InstructionsWaitPage(WaitPage):
@@ -45,7 +61,13 @@ class InstructionsWaitPage(WaitPage):
 
     @staticmethod
     def is_displayed(player):
-        return not player.participant.vars.get('force_end', False)
+        return active(player)
 
 
-page_sequence = [Instructions, InstructionsWaitPage]
+class Part1(Page):
+    @staticmethod
+    def is_displayed(player):
+        return active(player)
+
+
+page_sequence = [Welcome, Instructions, InstructionsWaitPage, Part1]

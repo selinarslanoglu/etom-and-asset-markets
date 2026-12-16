@@ -2,12 +2,12 @@ from otree.api import *
 import random
 
 doc = """
-esit
+risk
 """
 
 
 class C(BaseConstants):
-    NAME_IN_URL = 'esit'
+    NAME_IN_URL = 'risk'
     PLAYERS_PER_GROUP = None
     NUM_ROUNDS = 1
     ENDOWMENT = 100
@@ -26,8 +26,12 @@ class Group(BaseGroup):
 class Player(BasePlayer):
     invest = models.IntegerField(min=0, max=C.ENDOWMENT)
     success = models.BooleanField()
-    risk_payoff = models.FloatField()
+    risk_payoff = models.IntegerField()
     force_end = models.BooleanField(initial= False)
+
+
+def active(player: Player):
+    return not player.participant.vars.get('force_end', False)
 
 
 # PAGES
@@ -40,14 +44,19 @@ class Task(Page):
         player.success = random.random() < C.P_SUCCESS
         kept = C.ENDOWMENT - player.invest
         if player.success:
-            player.risk_payoff = kept + C.MULTIPLIER * player.invest
+            player.risk_payoff = round(kept + C.MULTIPLIER * player.invest)
         else:
             player.risk_payoff = kept
-        player.participant.vars['risk_points'] = player.risk_payoff
+
+        pp = player.participant
+        pp.vars['risk_invest'] = player.invest
+        pp.vars['risk_success'] = player.success
+        pp.vars['risk_points'] = player.risk_payoff
+        player.payoff = player.risk_payoff
 
     @staticmethod
     def is_displayed(player):
-        return not player.participant.vars.get('force_end', False)
+        return active(player)
 
 
 class RiskWaitPage(WaitPage):
@@ -55,7 +64,13 @@ class RiskWaitPage(WaitPage):
 
     @staticmethod
     def is_displayed(player):
-        return not player.participant.vars.get('force_end', False)
+        return active(player)
 
 
-page_sequence = [Task, RiskWaitPage]
+class EndOfPart1(Page):
+    @staticmethod
+    def is_displayed(player):
+        return active(player)
+
+
+page_sequence = [Task, RiskWaitPage, EndOfPart1]

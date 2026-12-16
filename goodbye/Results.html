@@ -1,10 +1,76 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{{ block content }}
+    <h4>Results</h4>
+    <br>
+    <p style="text-align: justify">
+        You have now completed the experiment. Below you will find a breakdown of your earnings.
+    </p>
+    <table class="table results-table" style="max-width: 800px">
+    <tbody>
+        <tr>
+            <td></td><td><b>Points</b></td><td><b>Euros</b></td>
+        </tr>
+        <tr class="table-light">
+            <td><b>Payment for participation</b></td>
+            <td><b></b></td><td><b>{{ show_up_eur }}</b></td>
+        </tr>
+
+        <tr class="table-light">
+            <td><b>Payment for Part 1</b></td>
+            <td><b></b></td><td><b>{{ part1_eur }}</b></td>
+        </tr>
+        <tr>
+            <td>Task 1</td>
+            <td></td><td>{{ esit_eur }}</td>
+        </tr>
+        <tr>
+            <td>Task 2: You found the correct piece in {{ raven_num_correct }} out of 18 matrices.</td>
+            <td></td><td>{{ raven_eur }}</td>
+        </tr>
+        <tr>
+            <td>Task 3: You answered {{ crt_num_correct }} out of 7 questions correctly.</td>
+            <td></td><td>{{ crt_eur }}</td>
+        </tr>
+        <tr>
+            <td>
+                Task 4:
+                {{ if risk_done }}
+                    You invested {{ risk_invest }} points in the risky asset and kept {{ risk_kept }} points.<br>
+                    The investment was {{ if risk_success }}successful{{ else }}unsuccessful{{ endif }}.
+                {{ else }}
+                    no decision was made.
+                {{ endif }}
+            </td>
+            <td>{{ risk_points }}</td><td>{{ risk_eur }}</td>
+        </tr>
+
+        <tr class="table-light">
+            <td>
+                <b>Payment for Part 2</b><br>
+            </td>
+            <td><b>{{ market_points }}</b></td><td><b>{{ market_eur }}</b></td>
+        </tr>
+        <tr>
+            <td>Market {{ paid_market }} was selected for payment at random.</td>
+            <td></td><td></td>
+        </tr>
+        <tr class="table-light">
+            <td style="border-top: 2px solid #000;"><b>Your total payment</b></td>
+            <td style="border-top: 2px solid #000;"><b></b></td>
+            <td style="border-top: 2px solid #000;"><b>{{ total_eur }}</b></td>
+        </tr>
+    </tbody>
+    </table>
+    <br>
+    {{ next_button }}
+<style>
+    .results-table td {
+        padding-top: 14px;
+        padding-bottom: 14px;
+        vertical-align: middle;
+    }
+    .powered-by-otree {
+        display: none !important;
+    }
+</style>
+
+{{ endblock }}

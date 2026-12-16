@@ -1,6 +1,4 @@
 from otree.api import *
-from otree.settings import DEBUG, LANGUAGE_CODE
-from common.pages import TranslatedPage, LANGUAGE_MAP
 
 doc = """
 crt
@@ -11,6 +9,7 @@ class C(BaseConstants):
     NAME_IN_URL = 'crt'
     PLAYERS_PER_GROUP = None
     NUM_ROUNDS = 1
+    POINTS_PER_CORRECT = 80
 
 
 class Subsession(BaseSubsession):
@@ -73,11 +72,15 @@ class Player(BasePlayer):
     )
 
 
+def active(player: Player):
+    return not player.participant.vars.get('force_end', False)
+
+
 # PAGES
 class Welcome(Page):
     @staticmethod
     def is_displayed(player):
-        return not player.participant.vars.get('force_end', False)
+        return active(player)
 
 
 class Task(Page):
@@ -86,7 +89,7 @@ class Task(Page):
 
     @staticmethod
     def before_next_page(player, timeout_happened):
-        player.crt_score = sum([
+        num_correct = sum([
             player.crt1 == 0.05,
             player.crt2 == 5,
             player.crt3 == 47,
@@ -94,13 +97,17 @@ class Task(Page):
             player.crt5 == 29,
             player.crt6 == 20,
             player.crt7 == 'c',
-        ]) / 7
+        ])
+        player.crt_score = round(num_correct / 7, 2)
 
-        player.crt_score = round(player.crt_score, 2)
+        points = num_correct * C.POINTS_PER_CORRECT
+        player.payoff = points
+        player.participant.vars['crt_num_correct'] = num_correct
+        player.participant.vars['crt_points'] = points
 
     @staticmethod
     def is_displayed(player):
-        return not player.participant.vars.get('force_end', False)
+        return active(player)
 
 
 class CRTWaitPage(WaitPage):
@@ -108,7 +115,7 @@ class CRTWaitPage(WaitPage):
 
     @staticmethod
     def is_displayed(player):
-        return not player.participant.vars.get('force_end', False)
+        return active(player)
 
 
 page_sequence = [Welcome, Task, CRTWaitPage]
