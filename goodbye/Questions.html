@@ -1,0 +1,152 @@
+{{ block content }}
+    <h4>Part 4</h4>
+    <br>
+    <p style="font-size: 12pt">
+        Please answer the following questions.
+    </p>
+    <br>
+    {{ form.gender.label }}
+    <br>
+    <form method="post">
+        <div class="form-group" style="font-size: 12pt">
+            <div>
+                <label>
+                    <input type="radio" name="gender" value="woman" onclick="checkOtherGender()"> Woman
+                </label>
+            </div>
+            <div>
+                <label>
+                    <input type="radio" name="gender" value="man" onclick="checkOtherGender()"> Man
+                </label>
+            </div>
+            <div>
+                <label>
+                    <input type="radio" name="gender" value="non-binary" onclick="checkOtherGender()"> Non-binary
+                </label>
+            </div>
+            <div>
+                <label>
+                    <input type="radio" name="gender" value="other" onclick="checkOtherGender()"> Other
+                </label>
+            </div>
+            <div>
+                <label>
+                    <input type="text" id="other_gender" name="other_gender" class="form-control" placeholder="You may specify here" disabled>
+                </label>
+            </div>
+            <div>
+                <label>
+                    <input type="radio" name="gender" value="prefer-not-to-say" onclick="checkOtherGender()"> I prefer not to say
+                </label>
+            </div>
+        </div>
+    </form>
+    <br>
+    {{ form.major.label }}
+    <br>
+    <div class="form-group" style="font-size: 12pt">
+        <div>
+            <label>
+                <input type="radio" name="major" value="economics-or-business" onclick="checkOtherMajor()"> Economics or Business
+            </label>
+        </div>
+        <div>
+            <label>
+                <input type="radio" name="major" value="psychology" onclick="checkOtherMajor()"> Psychology
+            </label>
+        </div>
+        <div>
+            <label>
+                <input type="radio" name="major" value="law" onclick="checkOtherMajor()"> Law
+            </label>
+        </div>
+        <div>
+            <label>
+                <input type="radio" name="major" value="other" onclick="checkOtherMajor()"> Other
+            </label>
+        </div>
+        <div>
+            <label>
+                <input type="text" id="other_major" name="other_major" class="form-control" placeholder="You may specify here" disabled>
+            </label>
+        </div>
+        <div>
+            <label>
+                <input type="radio" name="major" value="not-a-student" onclick="checkOtherMajor()"> Not a student
+            </label>
+        </div>
+        <div>
+            <label>
+                <input type="radio" name="major" value="prefer-not-to-say" onclick="checkOtherMajor()"> I prefer not to say
+            </label>
+        </div>
+    </div>
+    <br>
+    {{ next_button }}
+
+<style>
+    input::placeholder {
+        font-size: 11pt;
+        font-style: italic;
+    }
+    input[type="radio"] {
+        width: 14px;
+        height: 14px;
+        appearance: auto;
+        vertical-align: middle;
+    }
+    .form-group label {
+        padding-top: 2px;
+        padding-bottom: 2px;
+    }
+    .powered-by-otree {
+        display: none !important;
+    }
+</style>
+
+<script>
+    function checkOtherGender() {
+        var otherGenderInput = document.getElementById("other_gender");
+        var genderRadios = document.getElementsByName("gender");
+        var selectedGender = "";
+        for (var i = 0; i < genderRadios.length; i++) {
+            if (genderRadios[i].checked) {
+                selectedGender = genderRadios[i].value;
+            }
+        }
+        if (selectedGender === "other") {
+            otherGenderInput.disabled = false;
+            otherGenderInput.placeholder = "You may specify here";
+        } else {
+            otherGenderInput.disabled = true;
+            otherGenderInput.value = "";
+            otherGenderInput.placeholder = "You may specify here";
+        }
+    }
+
+    function checkOtherMajor() {
+        var otherMajorInput = document.getElementById("other_major");
+        var majorRadios = document.getElementsByName("major");
+        var selectedMajor = "";
+        for (var i = 0; i < majorRadios.length; i++) {
+            if (majorRadios[i].checked) {
+                selectedMajor = majorRadios[i].value;
+            }
+        }
+        if (selectedMajor === "other") {
+            otherMajorInput.disabled = false;
+            otherMajorInput.placeholder = "You may specify here";
+        } else {
+            otherMajorInput.disabled = true;
+            otherMajorInput.value = "";
+            otherMajorInput.placeholder = "You may specify here";
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        checkOtherGender();
+        checkOtherMajor();
+    });
+</script>
+
+{{ endblock }}

@@ -1,0 +1,175 @@
+{{ block title }}
+    <div style="height: 30px"></div>
+    Trading Period {{ player.round_number }} of {{ max_rounds }}
+{{ endblock }}
+
+{{ block styles}}
+    <link rel="stylesheet" href="{{ static 'bootstrap-icons/font/bootstrap-icons.min.css' }}">
+    <link rel="stylesheet" href="{{ static 'trading/trading_screen.css' }}">
+    <link rel="stylesheet" href="{{ static 'trading/trading_chart.css' }}">
+    <link rel="stylesheet" href="{{ static 'trading/trading_tables.css' }}">
+{{ endblock }}
+
+{{ block content }}
+    <div class="row mb-3" style="clear: both;">
+        <div style="height: 30px"></div>
+        <div class="col-4">
+            <h4>Portfolio</h4>
+            <p>
+                Shares: <span id="id_assets">{{ player.assets }}</span><br>
+                Points: <span id="id_cash">{{ player.cash }}</span>   
+            </p>
+            <p>
+                Available shares: <span id="id_available_assets"></span><br>
+                Available points: <span id="id_available_cash"></span>
+            </p>
+        </div>
+        <div class="col-4">
+            <h4>Your sales</h4>
+            <table class="table table-sm history c2" id="id_sales_history_table">
+                <thead>
+                    <tr>
+                        <th class="col-6">Price</th>
+                        <th class="col-6">Quantity</th>
+                    </tr>
+                </thead>
+                <tbody id="id_sales_history">
+
+                </tbody>
+            </table>
+        </div>
+        <div class="col-4">
+            <h4>Your purchases</h4>
+            <table class="table table-sm history c2" id="id_purchase_history_table">
+                <thead>
+                    <tr>
+                        <th class="col-6">Price</th>
+                        <th class="col-6">Quantity</th>
+                    </tr>
+                </thead>
+                <tbody id="id_purchase_history">
+
+                </tbody>
+            </table>            
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-4">
+            <h4>Chart</h4>
+            <p>
+                <b>Last price: <span id="id_stock_price"></span></b>
+            </p>
+            <figure class="highcharts-figure">
+                <div id="container"></div>
+            </figure>
+        </div>
+        <div class="col-8">
+            <div class="row mb-3">
+                <div class="col-6">
+                    <h4>Sell offers</h4>
+                    <table class="table table-sm order-book c3" id="id_ask_orders_table">
+                        <thead>
+                            <tr>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>&nbsp;</th>
+                            </tr>
+                        </thead>
+                        <tbody id="id_ask_orders">
+        
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-6">
+                    <h4>Buy offers</h4>
+                    <table class="table table-sm order-book c3" id="id_bid_orders_table">
+                        <thead>
+                            <tr>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>&nbsp;</th>
+                            </tr>
+                        </thead>
+                        <tbody id="id_bid_orders">
+        
+                        </tbody>
+                    </table>
+                </div>    
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-6">
+                    <h4>Buy</h4>
+                    <div class="input-group">
+                        <span class="input-group-text">Q:</span>
+                        <input type="number" inputmode="numeric" min="1" step="1" name="bid_market_quantity" id="id_bid_market_quantity" placeholder="Quantity" class="form-control"  aria-describedby="id_place_market_bid">
+                        <button type="button" id="id_place_market_bid" class="btn btn-outline-primary">buy</button>
+                    </div>
+                    <div style="height: 20px"></div>
+                </div>
+
+                <div class="col-6">
+                    <h4>Sell</h4>
+                    <div class="input-group">
+                        <span class="input-group-text">Q:</span>
+                        <input type="number" inputmode="numeric" min="1" step="1" name="ask_market_quantity" id="id_ask_market_quantity" placeholder="Quantity" class="form-control" aria-describedby="id_place_market_ask">
+                        <button type="button" id="id_place_market_ask" class="btn btn-outline-primary">sell</button>
+                    </div>
+                </div>    
+            </div>
+            
+            <div class="row">
+                <div class="col-6">
+                    <h4>Post sell offer</h4>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">Q:</span>
+                        <input type="number" inputmode="numeric" min="1" step="1" name="ask_limit_quantity" id="id_ask_limit_quantity" placeholder="Quantity" class="form-control">
+                        <span class="input-group-text">P:</span>
+                        <input type="number" inputmode="numeric" min="1" step="1" name="ask_limit_price" id="id_ask_limit_price" placeholder="Price" class="form-control">
+                        <button type="button" id="id_place_limit_ask" class="btn btn-outline-primary">post</button>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <h4>Post buy offer</h4>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">Q:</span>
+                        <input type="number" inputmode="numeric" min="1" step="1" name="bid_limit_quantity" id="id_bid_limit_quantity" placeholder="Quantity" class="form-control">
+                        <span class="input-group-text">P:</span>
+                        <input type="number" inputmode="numeric" min="1" step="1" name="bid_limit_price" id="id_bid_limit_price" placeholder="Price" class="form-control">
+                        <button type="button" id="id_place_limit_bid" class="btn btn-outline-primary">post</button>
+                    </div>
+                </div>    
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-4">
+            
+        </div>
+        <div class="col-8">
+            <div id="id_message"></div>
+        </div>
+    </div>
+
+<style>
+        .powered-by-otree {
+        display: none !important;
+    }
+</style>
+
+{{ endblock }}
+
+{{ block scripts }}
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/series-label.js"></script>
+     <script>
+        const timer_text = "Time left: ";
+        const x_title = "Seconds";
+        const y_title = "Price";
+    </script>
+    <script src="{{ static 'trading/trading_timer_en.js' }}"></script>
+    <script src="{{ static 'trading/trading_chart_en.js' }}"></script>
+    <script src="{{ static 'trading/trading_logic.js' }}"></script>
+{{ endblock }}

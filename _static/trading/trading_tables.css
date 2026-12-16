@@ -1,0 +1,63 @@
+/* scrollable table bodies (only for the trading tables) */
+table.history, table.order-book {
+    width: 100%;
+    border-spacing: 0;
+}
+
+.history thead, .history tbody, .history tr, .history th, .history td,
+.order-book thead, .order-book tbody, .order-book tr, .order-book th, .order-book td {
+    display: block;
+}
+
+.history thead tr, .history tbody tr,
+.order-book thead tr, .order-book tbody tr {
+    /* fallback */
+    width: 97%;
+    /* minus scroll bar width */
+    width: -webkit-calc(100% - 16px);
+    width:    -moz-calc(100% - 16px);
+    width:         calc(100% - 16px);
+}
+
+.history tr:after, .order-book tr:after {  /* clearing float */
+    content: ' ';
+    display: block;
+    visibility: hidden;
+    clear: both;
+}
+
+.history tbody {
+    height: 120px;
+}
+.order-book tbody {
+    height: 200px;
+}
+
+.history tbody, .order-book tbody {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.history tbody td, .history thead th,
+.order-book tbody td, .order-book thead th {
+    float: left;
+}
+
+/* for tables with two cols */
+.c2 tbody td, .c2 thead th {
+    width: 48%;
+}
+
+/* for tables with three cols, small col for trash bin */
+.c3 tbody td:nth-child(1), .c3 tbody td:nth-child(2),
+.c3 thead th:nth-child(1), .c3 thead th:nth-child(2) {
+    width: 43%;
+}
+.c3 tbody td:last-child, .c3 thead th:last-child {
+    width: 10%;
+}
+
+.order-book tbody tr:first-child > td {
+    font-weight: bold;
+    background-color: #f0faf0;
+}

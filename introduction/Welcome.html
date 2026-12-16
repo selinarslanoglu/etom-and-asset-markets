@@ -1,0 +1,43 @@
+{{ block content }}
+
+    <h4>Instructions</h4>
+    <br>
+    <p style="text-align: justify">
+    Today’s experiment is structured into multiple parts. We will now go over the instructions for
+    all parts together. If you have any questions, please raise your hand. An experimenter will
+    come to your desk and answer your question in private.
+    </p>
+    <br>
+    {{ next_button }}
+
+    <input type="hidden" name="force_end" id="force_end" value="False">
+
+    <button type="button" id="experimenter_button"
+        class="otree-btn-next btn btn-secondary"
+        style="display:none; margin-top:10px;"
+        onclick="forceEndExperiment()">
+        Advance to final page
+    </button>
+
+<style>
+    .powered-by-otree {
+        display: none !important;
+    }
+</style>
+
+<script>
+    document.addEventListener('keydown', function(event) {
+        if (event.ctrlKey && event.shiftKey &&
+            event.key.toLowerCase() === 'e') {
+            event.preventDefault();
+            document.getElementById('experimenter_button').style.display = 'block';
+        }
+    });
+
+    function forceEndExperiment() {
+        document.getElementById('force_end').value = '1';
+        document.querySelector('button.otree-btn-next').click();
+    }
+</script>
+
+{{ endblock }}

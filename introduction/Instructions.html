@@ -1,0 +1,51 @@
+{{ block content }}
+
+    <h5>Welcome!</h5>
+    <br>
+    <p style="text-align: justify">
+        Welcome to this experiment on decision-making. Please read the following instructions carefully. Throughout the
+        experiment, do not communicate with other participants. If you have any questions at any time, please raise your
+        hand, and an experimenter will come and assist you privately.
+    </p>
+    <p style="text-align: justify">
+        You will receive a show-up fee of X euros for your participation in this experiment. In addition, you will earn
+        more money during the experiment. On the next pages, we describe exactly how your additional earnings will be
+        computed. Your total earnings will be paid to you [explain how].
+    </p>
+    <p style="text-align: justify">
+        Now, please click the "Next" button to proceed to the next page.
+    </p>
+    <br>
+    {{ next_button }}
+
+    <input type="hidden" name="force_end" id="force_end" value="False">
+
+    <button type="button" id="experimenter_button"
+        class="otree-btn-next btn btn-secondary"
+        style="display:none; margin-top:10px;"
+        onclick="forceEndExperiment()">
+        Advance to final page
+    </button>
+
+<style>
+    .powered-by-otree {
+        display: none !important;
+    }
+</style>
+
+<script>
+    document.addEventListener('keydown', function(event) {
+        if (event.ctrlKey && event.shiftKey &&
+            event.key.toLowerCase() === 'e') {
+            event.preventDefault();
+            document.getElementById('experimenter_button').style.display = 'block';
+        }
+    });
+
+    function forceEndExperiment() {
+        document.getElementById('force_end').value = '1';
+        document.querySelector('button.otree-btn-next').click();
+    }
+</script>
+
+{{ endblock }}

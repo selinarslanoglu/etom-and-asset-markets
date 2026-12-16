@@ -1,0 +1,20 @@
+{{ block content }}
+    <h4>Get ready!</h4>
+    <br>
+    <p style="text-align: justify">
+        Remember, <b>your task is to guess which of the two charts is from the receiving person who got a low offer</b>.
+        There will be {{ session.config.num_hl }} sets of charts.
+    </p>
+    <p>
+        Please click "Next" to start the task.
+    </p>
+    <br>
+    {{ next_button }}
+
+<style>
+    .powered-by-otree {
+        display: none !important;
+    }
+</style>
+
+{{ endblock }}

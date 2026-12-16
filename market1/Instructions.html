@@ -1,0 +1,196 @@
+{{ block content }}
+
+<div class="tab">
+    <h4>Part 2</h4>
+    <br>
+    <p style="text-align: justify">
+        This part of the experiment consists of a simulated stock market with 10 periods. Within these periods you can
+        buy or sell shares of a single firm.
+    </p>
+    <p style="text-align: justify">
+        At the end of each period for every share that you own you receive either a dividend of 10 points (with 50%
+        probability) or 0 points (with 50% probability).
+    </p>
+    <p style="text-align: justify">
+        During each trading period you can either offer to sell or buy shares or accept existing buying or selling offers
+        by other participants.
+    </p>
+    <br>
+    <h5>Trading Period</h5>
+    <p style="text-align: justify">
+        At the beginning of the first trading period, each participant will receive an endowment of 5 shares and 1000
+        points. Each period lasts exactly 120 seconds (= 2 minutes). After the time is up, all screens automatically
+        disappear, and you cannot make any trades or offers until the next trading period starts. During a trading period,
+        neither your amount of shares nor your amount of points can fall below zero.
+    </p>
+    <p style="text-align: justify">
+        Shares and points carry over from period to period. That is, you start the next trading period with the amount
+        of shares and points you had at the end of the previous period, plus dividend payments on your shares.
+    </p>
+    <br>
+    <p>
+        <button type="button" class="btn btn-primary btn-tab" data-offset="1">Next</button>
+    </p>
+</div>
+<div class="tab">
+    <h4>Part 2</h4>
+    <br>
+    <p style="text-align: justify">
+        Here is an example of the trading screen:
+    </p>
+    <p style="text-align: justify">
+        At the top, you see the current period and how much time you have left in the current period. Below it, to the
+        left, your portfolio shows the number of shares you currently own and how large your current wealth is, expressed
+        in points. Account shows how much you have received so far in dividend and interest payments. Additionally, the
+        amounts of available shares and points are displayed.
+    </p>
+    <p style="text-align: justify">
+        Available shares are those shares that are not currently tied up in sell offers. If you offer to sell shares, you
+        still own them, but they will be subtracted from your account as soon as someone else accepts your offer. Hence,
+        you can only make sell offers that do not exceed your current amount of available shares.
+    </p>
+    <p style="text-align: justify">
+        Available points are those points that are not currently tied up in buy offers. If you make an offer to buy shares,
+        you still own the points, but they will be subtracted from your account as soon as someone else accepts your offer.
+        Hence, you can only make buy offers that do not exceed your current amount of available points.
+    </p>
+    <p style="text-align: justify">
+        On the bottom left, you can see the last price shares were traded for and a graph that shows the evolution of share
+        prices in the current period. On the horizontal axis (the x-axis) you can see the time in seconds at which a trade
+        was made. On the vertical axis (the y-axis) you can see the corresponding price in points.
+    </p>
+    <p style="text-align: justify">
+        In the upper part of the screen, you see two lists: “Your sales” and “Your purchases”. Here, every trade that you
+        made is listed. For each trade where you bought shares, the price and quantity will be listed in “Your purchases”.
+        For each trade where you sold shares, the price and quantity will be listed in “Your sales”. Below those boxes,
+        you find two other lists: “Sell offers” and “Buy offers”.
+    </p>
+    <p style="text-align: justify">
+        In the list “Sell offers”, you find price and quantity of each offer in which a trader offers to sell shares. Your
+        own sell offers will also appear in this list. In the list “Buy offers”, you find the price and quantity of each
+        offer in which a trader offers to buy shares. Your own buy offers will also appear in this list.
+    </p>
+    <br>
+    <p>
+        <button type="button" class="btn btn-primary btn-tab" data-offset="-1">Previous</button>
+        <button type="button" class="btn btn-primary btn-tab" data-offset="1">Next</button>
+    </p>
+</div>
+<div class="tab">
+    <h4>Part 2</h4>
+    <br>
+    <h5>Accepting Sell Offers</h5>
+    <p style="text-align: justify">
+        If you want to buy shares, go to the “Buy” section, enter the quantity you want to buy into the field “quantity”
+        and then confirm by clicking the button “buy”. You always trade against the best sell offer currently available,
+        which is highlighted and at the top of the list “Sell offers”.
+    </p>
+    <p style="text-align: justify">
+        If you accept a sell offer, you will receive the number of shares that you have entered from the seller, and the
+        seller receives the corresponding price for each share they sold to you. You can buy fewer than the number of shares stated in the offer. In that case the offer of the seller
+        will remain on display in the list after the trade, but the number of shares on offer will be reduced by your
+        purchase. <em>Example</em>: A seller makes an offer to sell 10 shares at the price of 60 points each. A buyer buys 6 of those
+        shares. Then an offer to sell 4 shares at the price of 60 points each will continue to be available to all other
+        participants.
+    </p>
+    <br>
+    <h5>Accepting Buy Offers</h5>
+    <p style="text-align: justify">
+        If you want to sell shares, go to the “Sell” section, enter the quantity you want to sell into the field “quantity”
+        and then confirm by clicking the button “sell”. You will always trade against the best buy offer currently available
+        which is highlighted and at the top of the list “Buy offers”.
+    </p>
+    <p style="text-align: justify">
+        If you accept a buy offer, the other buyer will receive the number of shares that you entered, and you receive
+        the corresponding price for each share you sold. You can also sell fewer than the number of shares the buyer offers
+        to buy. In that case the offer of the buyer will remain on display in the list after the trade, but the number of
+        shares demanded will be reduced by your sale. <em>Example</em>: A buyer makes an offer to buy 10 shares at the
+        price of 60 points each. A seller sells 6 of those shares. Then an offer to buy 4 shares at the price of 60 points
+        each will continue to be available to all other participants.
+    </p>
+    <br>
+    <h5>Creating Sell or Buy Offers</h5>
+    <p style="text-align: justify">
+        In the bottom part of the screen, you have the possibility to create your own sell or buy offers. If you want to
+        create an offer to sell, enter the quantity of shares that you want to sell and the price per share which you
+        demand for each unit in the field below “Post sell offer”. After clicking the button “post”, your selling offer
+        will show up in the list “Sell offers”. <em>Example</em>: You want to sell 10 shares at a price of 55 points per
+        share. Then you enter 10 into the field “Quantity” and 55 into the field “Price”.
+    </p>
+    <p style="text-align: justify">
+        If you want to create a buy offer, enter the quantity that you want to buy in the field below “Post buy offer”
+        and the price per share for which you are willing to buy that quantity. After clicking the button “post” your
+        offer will show up in the list “Buy offers”. <em>Example</em>: You want to buy 20 shares at a price of 45 points
+        per share. Then you enter 20 into the field “Quantity” and 45 into the field “Price”.
+    </p>
+    <p style="text-align: justify">
+        You may cancel offers you created by clicking the next to them.
+    </p>
+    <br>
+    <p>
+        <button type="button" class="btn btn-primary btn-tab" data-offset="-1">Previous</button>
+        <button type="button" class="btn btn-primary btn-tab" data-offset="1">Next</button>
+    </p>
+</div>
+<div class="tab">
+    <h4>Part 2</h4>
+    <br>
+    <h5>Dividends and Interest Payment</h5>
+    <p style="text-align: justify">
+        After the end of a trading period, the following screen displays a summary of the previous period showing you how
+        many shares and points you own, whether a dividend has been paid and if so, how large your overall dividend
+        payments were.
+    </p>
+    <p>
+        In each period, the dividend per share is either 10 points (with a 50% probability) or 0 points (with a 50%
+        probability and is the same for all shares. After the end of period 10, [explain random buyout]. All participants
+        learn the realization of the dividend simultaneously on a separate screen at the end of the corresponding period.
+    </p>
+    <p>
+        <button type="button" class="btn btn-primary btn-tab" data-offset="-1">Previous</button>
+        <button type="button" class="btn btn-primary btn-tab" data-offset="1">Next</button>
+    </p>
+</div>
+<div class="tab">
+    <h5>Practice Questions</h5>
+    <br>
+    <p>
+        <button type="button" class="btn btn-primary btn-tab" data-offset="-1">Previous</button>
+        <button type="button" class="btn btn-primary btn-tab" data-offset="1">Next</button>
+    </p>
+</div>
+
+<style>
+    .tab {
+        display: none;
+    }
+    .otree-btn-next {
+        display: none !important;
+    }
+    .powered-by-otree {
+        display: none !important;
+    }
+</style>
+
+<script>
+    let activeTab = 0;
+
+    function showCurrentTabOnly() {
+        let tabIndex = 0;
+        for (let tab of document.getElementsByClassName('tab')) {
+            tab.style.display = tabIndex === activeTab ? 'block' : 'none';
+            tabIndex++;
+        }
+    }
+
+    showCurrentTabOnly();
+
+    for (let btn of document.getElementsByClassName('btn-tab')) {
+        btn.onclick = function () {
+            activeTab += parseInt(btn.dataset.offset);
+            showCurrentTabOnly();
+        };
+    }
+</script>
+
+{{ endblock }}

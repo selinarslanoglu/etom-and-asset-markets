@@ -1,0 +1,77 @@
+{{ block content }}
+    <h4>Part 1 - Task 1.1</h4>
+    <br>
+    <p style="text-align: justify">
+        In a previous study, many pairs of participants played a game, which was about dividing 20 euros.
+    </p>
+    <p style="text-align: justify">
+        In each pair, one person was randomly assigned to be the proposer.
+        This person could propose how to split the 20 euros. There were two options to choose from:
+        offer 3 euros or 11 euros to the receiving person. We call the offer of 3 euros a “low offer” and
+        the offer of 11 euros a “high offer”. Both participants knew that those were the only offers possible.
+    </p>
+    <p style="text-align: justify">
+        The receiving person could then accept or reject the offer made.
+        If the offer was accepted, the money was split as proposed. However,
+        if the offer was rejected, all the money was taken away, and none of them earned any money.
+    </p>
+    <p style="text-align: justify">
+        The receiving persons were asked how they felt after getting the offer.
+    </p>
+    <p style="text-align: justify">
+        In this part, you will be shown charts of a selection of receiving persons.
+        You will always see a set of two charts at a time. One of the charts is from
+        a receiving person who got a high offer, and the other chart is from a receiving person who got a low offer.
+    </p>
+    <p style="text-align: justify">
+      <b>Your task is to guess which of the two charts is from the receiving person who got a low offer</b>.
+      There will be {{ session.config.num_hl }} sets of charts.
+    </p>
+    <br>
+    <h5>Comprehension questions</h5>
+    <br>
+    <p style="text-align: justify">
+        Before you proceed, please answer the following comprehension questions.
+        Please re-read the instructions above if you are unsure about the answer.
+        After you answer the questions, please click Next.
+    </p>
+    <p style="text-align: justify">
+        <b>Question 1:</b> What is your task in this stage?
+    </p>
+    <div style="margin-top: -30px;">
+    {{ formfield 'compq3' }}
+    </div>
+    <br>
+    <p style="text-align: justify">
+        <b>Question 2:</b> Suppose a receiving person got a high offer and accepted it. Which of the following is correct?
+    </p>
+    <div style="margin-top: -30px;">
+    {{ formfield 'compq4' }}
+    </div>
+    <br>
+    <p style="text-align: justify">
+        <b>Question 3:</b> Suppose a receiving person got a low offer and accepted it. Which of the following is correct?
+    </p>
+    <div style="margin-top: -30px;">
+    {{ formfield 'compq5' }}
+    </div>
+    <br>
+    <p style="text-align: justify">
+        <b>Question 4:</b> Suppose a receiving person got a low offer and rejected it. Which of the following is correct?
+    </p>
+    <div style="margin-top: -30px;">
+    {{ formfield 'compq6' }}
+    </div>
+    <br>
+    {{ next_button }}
+
+<style>
+    .alert-danger {
+        display: none;
+    }
+    .powered-by-otree {
+        display: none !important;
+    }
+</style>
+
+{{ endblock }}

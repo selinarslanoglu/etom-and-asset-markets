@@ -1,0 +1,32 @@
+{{ block content }}
+
+    <h5>Thank you for showing up today!</h5>
+    <br>
+    <p style="text-align: justify">
+        You earned a participation fee of <b>&#8364;5</b>. Please remain seated.
+    </p>
+    <br>
+    {{ next_button }}
+
+<style>
+    .otree-btn-next {
+        display: none !important;
+    }
+    .powered-by-otree {
+        display: none !important;
+    }
+</style>
+
+<script>
+    document.addEventListener('keydown', function(event) {
+        if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === 'e') {
+            const nextButton = document.querySelector('.otree-btn-next');
+
+            if (nextButton) {
+                nextButton.style.setProperty('display', 'inline-block', 'important');
+            }
+        }
+    });
+</script>
+
+{{ endblock }}

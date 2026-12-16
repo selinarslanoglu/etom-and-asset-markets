@@ -1,0 +1,63 @@
+{{ block content }}
+    <h4>Part 1 - Task 1.2</h4>
+    <br>
+    <p>
+        In this task, you will again see charts of receiving persons from the previous study,
+        showing how they felt after receiving the offer. Here's a quick recap of the game in the previous study:
+    </p>
+    <ul>
+        <li>
+            One person in each pair could make a proposal for how to divide 20 euros.
+            The two options were to offer 3 euros ("low offer") or 11 euros ("high offer")
+            to the receiving person.
+        </li>
+        <li>
+            If the receiving person accepted the offer, the money was divided as proposed.
+        </li>
+        <li>
+            If the receiving person rejected the offer, neither person earned any money.
+        </li>
+    </ul>
+    <p>
+        You will again be shown pairs of charts of a selection of receiving persons.
+        <b>This time, both charts are from persons who received a low offer. One of them accepted
+        the low offer, and the other rejected it.</b>
+    </p>
+    <p>
+        <b>Your task is to guess which of the two charts is from the receiving person who rejected
+        the low offer.</b> There will be {{ session.config.num_ar }} sets of charts.
+    </p>
+    <br>
+    <h5>Comprehension questions</h5>
+    <br>
+    <p>
+        Before you proceed, please answer the following comprehension questions.
+        Please re-read the instructions above if you are unsure about the answer.
+        After you answer the questions, please click "Next".
+    </p>
+    <p>
+        <b>Question 1:</b> What is your task in this stage?
+    </p>
+    <div style="margin-top: -30px;">
+        {{ formfield 'compq7' }}
+    </div>
+    <br>
+    <p>
+        <b>Question 2:</b> Which of the following is correct?
+    </p>
+    <div style="margin-top: -30px;">
+        {{ formfield 'compq8' }}
+    </div>
+    <br>
+    {{ next_button }}
+
+<style>
+    .alert-danger {
+        display: none;
+    }
+    .powered-by-otree {
+        display: none !important;
+    }
+</style>
+
+{{ endblock }}

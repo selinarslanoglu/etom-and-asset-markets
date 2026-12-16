@@ -1,0 +1,97 @@
+{{ block content }}
+
+    <h4>Informed Consent Form</h4>
+    <h5>EX27XX</h5>
+    <br>
+    <p style="text-align: justify">
+        Thank you for your interest in participating in this study. This research is conducted by Selin Arslanoglu
+        (Tilburg University), Boris van Leeuwen (Tilburg University) and Matthias Weber (University of St. Gallen).
+        Any questions about this study can be directed to Selin Arslanoglu via
+        <span style="text-decoration: underline;">s.arslanoglu@tilburguniversity.edu</span>.
+    </p>
+    <p style="text-align: justify">
+        Please read this letter carefully and ask any questions, before agreeing to participate.
+    </p>
+    <p style="text-align: justify">
+        <b>Introduction:</b> You have been invited to voluntarily participate in a study about economic decision-making.
+    </p>
+    <p style="text-align: justify">
+        <b>Procedures:</b> In this study, you will be asked to make various decisions. The study should last around XXX
+        to XXX minutes.
+    </p>
+    <p style="text-align: justify">
+        <b>Risks:</b> We do not anticipate any harm or discomfort greater than those experienced in daily life during this
+        study. There should be no risk of injury from participating in this study. This study does not involve any deception
+        in any form. Your participation is strictly voluntary, and your judgements and decisions are entirely up to you.
+    </p>
+    <p style="text-align: justify">
+        <b>Benefits:</b> You will receive between €XX and €XX for your participation. This amount consists of a fixed fee
+        of €X and additional earnings. These additional earnings may depend on your decisions and the decisions of other
+        participants in the study. You will receive detailed information about how payments are computed during the study.
+        The total amount will be paid to you [].
+    </p>
+    <p style="text-align: justify">
+        <b>Confidentiality:</b> All information collected during this study is treated confidentially, and it is only used
+        for the purposes of the research. Researchers only have access to your answers and a participant code. The
+        researchers cannot link your answers or participant code to your name or other information that could directly
+        identify you. This means they only collect and analyse anonymous data. After the study is completed, the participant
+        code is also removed from the data set.
+    </p>
+    <p style="text-align: justify">
+        If you want to learn more about how Tilburg University handles research data with care and what your rights are
+        as a research participants, please visit
+        <span style="text-decoration: underline;">https://www.tilburguniversity.edu/about/conduct-and-integrity/privacy-and-security/research-data</span>.
+    </p>
+    <p style="text-align: justify">
+        The anonymous research data will be archived for 10 years, and it will be publicly available for future research.
+    </p>
+    <p style="text-align: justify">
+        <b>Voluntary Participation and Withdrawal:</b> Your participation in this study is entirely voluntary. We ask your
+        consent to participate in this study, which applies for the length of this study. You have the right not to take
+        part in this study. If you decide to participate in this study, you are free to stop at any time, without any
+        negative consequences, and without giving any reason.
+    </p>
+    <p style="text-align: justify">
+        This study was approved by the Institutional Review Board (IRB) of Tilburg School of Economics and Management
+        (TiSEM) under reference IRB EXE 2027-XXX. If you have questions about your rights as a research participant,
+        please contact the IRB at:
+        <span style="text-decoration: underline;">irb-tisem@tilburguniversity.edu</span>
+    </p>
+
+    {{ form.consent }}
+    <input type="hidden" name="redo" id="redo" value="False">
+    <br>
+    {{ next_button }}
+
+    <input type="hidden" name="force_end" id="force_end" value="False">
+
+    <button type="button" id="experimenter_button"
+        class="otree-btn-next btn btn-secondary"
+        style="display:none; margin-top:10px;"
+        onclick="forceEndExperiment()">
+        Advance to final page
+    </button>
+
+<style>
+    .powered-by-otree {
+        display: none !important;
+    }
+</style>
+
+<script>
+    document.addEventListener('keydown', function(event) {
+        if (event.ctrlKey && event.shiftKey &&
+            event.key.toLowerCase() === 'e') {
+            event.preventDefault();
+            document.getElementById('experimenter_button').style.display = 'block';
+        }
+    });
+
+    function forceEndExperiment() {
+        document.querySelector('input[name="consent"][value="False"]').checked = true;
+        document.getElementById('force_end').value = '1';
+        document.querySelector('button.otree-btn-next').click();
+    }
+</script>
+
+{{ endblock }}

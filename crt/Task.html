@@ -1,0 +1,126 @@
+{{ block content }}
+    <h4>Part 1 - Task 3</h4>
+    <br>
+    <p style="font-size: 12pt">
+        Please answer the following questions:
+    </p>
+    <br>
+    <table class="table" style="text-align: justify; vertical-align: middle">
+    <tr>
+        <td>{{ form.crt1.label }}</td>
+    </tr>
+    <tr>
+        <td>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                {{ form.crt1 }}
+                <span>dollars</span>
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>{{ form.crt2.label }}</td>
+    </tr>
+    <tr>
+        <td>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                {{ form.crt2 }}
+                <span>minutes</span>
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>{{ form.crt3.label }}</td>
+    </tr>
+    <tr>
+        <td>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                {{ form.crt3 }}
+                <span>days</span>
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>{{ form.crt4.label }}</td>
+    </tr>
+    <tr>
+        <td>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                {{ form.crt4 }}
+                <span>days</span>
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>{{ form.crt5.label }}</td>
+    </tr>
+    <tr>
+        <td>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                {{ form.crt5 }}
+                <span>students</span>
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>{{ form.crt6.label }}</td>
+    </tr>
+    <tr>
+        <td>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                {{ form.crt6 }}
+                <span>dollars</span>
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>{{ form.crt7.label }}</td>
+    </tr>
+    <tr>
+        <td>{{ form.crt7 }}</td>
+    </tr>
+    </table>
+    <br>
+    {{ next_button }}
+
+<style>
+    #id_crt1,
+    #id_crt2,
+    #id_crt3,
+    #id_crt4,
+    #id_crt5,
+    #id_crt6 {
+        width: 60px;
+    }
+    table, tr, td {
+        border: none;
+    }
+    .powered-by-otree {
+        display: none !important;
+    }
+</style>
+
+{{ endblock }}

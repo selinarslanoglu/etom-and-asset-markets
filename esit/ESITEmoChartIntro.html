@@ -1,0 +1,155 @@
+{{ block content }}
+    <h4>Part 1 - Task 1</h4>
+    <br>
+    <h5>How to read emotion charts</h5>
+    <br>
+    <p style="text-align: justify">
+        You will see charts showing how other people felt. Those people were asked to report (between 0 and 10) how
+        strongly they experienced different emotions at that time. Their responses are visualized in a chart like the one below.
+        Here's how to read it:
+    </p>
+    <ul>
+        <li>
+            <b>Look at the labels:</b> Each point around the chart represents an emotion (e.g., Happiness, Sadness, etc.).
+        </li>
+        <li>
+            <b>Look at the values:</b> Values start low in the center and get higher as they move outward.
+            The more strongly they feel an emotion, the further away from the center the value will be.
+        </li>
+    </ul>
+    <p style="text-align: justify">
+        For instance, the chart below shows a person who felt very happy and somewhat fearful.
+        You can see this because the value for happiness is far away from the center, and the value
+        for fear is away from the center but not completely at the edge. The person did not feel other emotions much.
+    </p>
+    <div style="text-align: center;">
+        <img src="{{ static 'esit-images/Example1.png' }}" alt="Example chart" style="width: 400px;"/>
+    </div>
+    <br>
+    <h5>Comprehension questions</h5>
+    <br>
+    <p style="text-align: justify">
+        Before you proceed, please answer the following comprehension questions.
+        Please re-read the instructions above if you are unsure about the answer.
+        After you answer the questions, please click "Next" to proceed.
+    </p>
+    <form method="post" id="chartForm">
+        <p>
+            <b>Question 1:</b> Suppose a participant reported they felt the following emotions:
+        </p>
+        <ul>
+            <li>Anger: 3</li>
+            <li>Disgust: 3</li>
+            <li>Sadness: 8</li>
+            <li>Happiness: 4</li>
+            <li>Surprise: 7</li>
+            <li>Fear: 3</li>
+        </ul>
+        <p>
+            Which of the two charts below describes the emotions of this participant?
+        </p>
+        <div class="image-choice-group">
+            <label>
+                <input type="radio" name="compq1" value="1" required>
+                <img src="{{ static 'esit-images/Example2.png' }}" alt="Chart Option 1" class="choice-image" data-name="compq1">
+            </label>
+            <label>
+                <input type="radio" name="compq1" value="2">
+                <img src="{{ static 'esit-images/Example3.png' }}" alt="Chart Option 2" class="choice-image" data-name="compq1">
+            </label>
+        </div>
+        {{ if form.compq1.errors }}
+            <div class="form-control-errors">
+                {{ form.compq1.errors.0 }}
+            </div>
+        {{ endif }}
+        <br>
+        <p>
+            <b>Question 2:</b> Below are two charts. Which participant reported feeling fear more intensely?
+        </p>
+        <div class="image-choice-group">
+            <label>
+                <input type="radio" name="compq2" value="1" required>
+                <img src="{{ static 'esit-images/Example2.png' }}" alt="Fear Chart Option 1" class="choice-image" data-name="compq2">
+            </label>
+            <label>
+                <input type="radio" name="compq2" value="2">
+                <img src="{{ static 'esit-images/Example3.png' }}" alt="Fear Chart Option 2" class="choice-image" data-name="compq2">
+            </label>
+        </div>
+        {{ if form.compq2.errors }}
+            <div class="form-control-errors">
+                {{ form.compq2.errors.0 }}
+            </div>
+        {{ endif }}
+    </form>
+    <br>
+    {{ next_button }}
+
+<style>
+    .alert-danger {
+        display: none;
+    }
+    .image-choice-group {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+    .image-choice-group label {
+        position: relative;
+        cursor: pointer;
+    }
+    .image-choice-group input[type="radio"] {
+        display: none; /* hide the radio itself */
+    }
+    .choice-image {
+        max-width: 400px;
+        border: 3px solid transparent;
+        border-radius: 5px;
+        transition: border-color 0.2s;
+    }
+    .choice-image:hover {
+        border-color: #aaa;
+    }
+    .choice-image.selected {
+        border-color: #007bff;
+    }
+    .powered-by-otree {
+        display: none !important;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Attach click listeners to all .choice-image elements.
+        const banner = document.querySelector('.otree-form-errors');
+        if (banner) {
+            banner.firstChild.nodeValue = "One or more answers are incorrect. Please read the instructions again.";
+        }
+        document.querySelectorAll('.choice-image').forEach(function(img) {
+            img.addEventListener('click', function() {
+                // Determine which question this image belongs to:
+                const questionName = img.getAttribute('data-name');
+
+                // Un-highlight all images for that same question:
+                document.querySelectorAll(
+                    `.choice-image[data-name="${questionName}"]`
+                ).forEach(function(siblingImg) {
+                    siblingImg.classList.remove('selected');
+                });
+
+                // Highlight the clicked image:
+                img.classList.add('selected');
+
+                // Check its associated radio input.
+                const radio = img.previousElementSibling;
+                if (radio && radio.type === 'radio') {
+                    radio.checked = true;
+                }
+            });
+        });
+    });
+</script>
+
+{{ endblock }}
